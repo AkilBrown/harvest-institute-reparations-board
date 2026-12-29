@@ -41,6 +41,6 @@ Ambitious but reachable goals for the next 90 days (target completion: late Marc
 ## Cross-Director Dependencies
 - Genealogical Research must feed only verified chains to Benefits Administration and Economic Empowerment.
 - Treaty Counsel and Legislative Affairs must stay synchronized on what language remains enforceable.
-- Chair reviews and consolidates status every two weeks.
+- Chair reviews and consolidates status every twelve hours.
 
 All deliverables are stored in this repository under the appropriate director or research folder.
