@@ -18,3 +18,5 @@
 - Color palette graphic: Swatches showing the full set (red, black, green + copper/brown)
 
 These assets should be added to `/design/assets/` when uploaded. All explanations of visual identity now reference the four-tone system: traditional flag colors plus the copper/brown replacement for white.
+
+Palette values, contrast ratios and collateral guidance: [`design/brand-and-palette.md`](brand-and-palette.md). Campaign and infographic layouts: [`design/infographic-angles.md`](infographic-angles.md).

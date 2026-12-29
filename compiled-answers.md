@@ -11,8 +11,8 @@ Consolidated findings, conclusions, and operational materials from ongoing resea
 
 ## 2. 1866 Treaty Clauses (Key Language)
 - **Cherokee Art. 9**: Freedmen liberated by owners or law, free colored persons resident at start of rebellion (or returning within 6 months), and their descendants “shall have all the rights of native Cherokees.”
-- **Cherokee Art. 4**: Settlement rights with land supporting ~160 acres per person.
-- **Choctaw/Chickasaw Art. 3**: Conditional — legislatures to grant full rights (incl. suffrage) and 40 acres within 2 years, or $300k trust redirected.
+- **Cherokee Art. 4**: Right to settle in designated districts sized at "a quantity of land equal to one hundred and sixty acres for each person" electing to settle there (district size, not an individual title).
+- **Choctaw/Chickasaw Art. 3**: Conditional — legislatures to grant full rights (incl. suffrage), "except in the annuities, moneys, and public domain," and 40 acres each within 2 years, or $300k trust redirected.
 - **Creek Art. 2**: Persons of African descent lawfully residing (or returning within 1 year) and descendants “shall have and enjoy all the rights and privileges of native citizens, including an equal interest in the soil and national funds.”
 - **Seminole Art. 2**: Persons of African descent and blood (and descendants) “shall have and enjoy all the rights of native citizens.”
 - Strongest unconditional language: Cherokee, Creek, Seminole. Most conditional: Choctaw/Chickasaw.

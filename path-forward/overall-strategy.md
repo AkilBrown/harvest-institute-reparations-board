@@ -27,3 +27,5 @@ This is a parallel strategy for Black Americans (generational descendants of U.S
 - Commission the legal status memo on enforceable treaty obligations.
 - Develop one economic pilot concept for a verified cohort under the parallel model.
 - Prepare initial briefing materials that reflect the corrected framing.
+
+Stage-by-stage roadmap with leads, steps and exit criteria: [`path-forward/roadmap.md`](roadmap.md).
