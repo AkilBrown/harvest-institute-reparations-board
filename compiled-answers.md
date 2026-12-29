@@ -37,13 +37,28 @@ Consolidated findings, conclusions, and operational materials from ongoing resea
 - Overall path: (1) strict eligibility verification → (2) current-status legal memo → (3) targeted fact-finding / narrow legislative asks → (4) parallel PowerNomics-style economic pilots for verified claimants only.
 - Skeletal framework in `/systems/` maps roles to information locations and enables cross-role combination + self-improvement.
 
-## 6. Design System
+## 6. 90-Day Objectives (Added December 29, 2026)
+Ambitious but time-bounded goals for each director. Full detail is maintained in `/board/90-day-objectives.md`.
+
+- **Chair**: Publish consolidated 90-day roadmap and bi-weekly status dashboard.
+- **Treaty Counsel**: Finalize verified 1866 clause brief and map enforceable precedents.
+- **Genealogical Research**: Operationalize Dawes schema and complete 50 pilot verified lineages.
+- **Land Claims**: Identify and rank first-priority historical parcels.
+- **Economic Empowerment**: Design pilot trust/cooperative limited to verified claimants.
+- **Benefits Administration**: Draft eligibility and distribution framework triggered only by verified chains.
+- **Legislative Affairs**: Prepare first policymaker briefing package and identify entry points.
+- **Community Outreach**: Schedule three regional listening sessions and launch minimal digital presence.
+- **Treasurer**: Establish transparent accounting structure and initial budget.
+
+These goals feed the skeletal framework and keep all downstream work restricted to documented 1866-eligible lineages.
+
+## 7. Design System
 - Black American flag colors: red, black, green.
 - White areas replaced by cocoa butter brown / deep copper tones for backgrounds, accents, and balance.
 - See `/design/design-system.md`.
 
-## 7. Current Status
-- Repo structure established and populated with treaty clauses, legal precedents, genealogy schema + verification workflow, board answers, design system, skeletal framework, and this compiled answers document.
+## 8. Current Status
+- Repo structure established and populated with treaty clauses, legal precedents, genealogy schema + verification workflow, board answers, design system, skeletal framework, 90-day objectives, and this compiled answers document.
 - Work continues with consistent updates as new verified information is added.
 
 *Last consolidated: December 29, 2026.*
