@@ -25,15 +25,19 @@ jobs:
 
           # Pull latest commit info
           LAST_COMMIT=$(git log -1 --pretty=format:"%h - %s (%ci)" || echo "No commits found")
-          echo "last_commit<<EOF" >> $GITHUB_OUTPUT
-          echo "$LAST_COMMIT" >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
+          {
+            echo "last_commit<<EOF"
+            echo "$LAST_COMMIT"
+            echo "EOF"
+          } >> $GITHUB_OUTPUT
 
           # Check for recent changes in key directories (last 12 hours)
           CHANGED_FILES=$(git log --since="12 hours ago" --name-only --pretty=format: | sort -u | grep -E '^(board/|research/|systems/|frameworks/|compiled-answers)' || echo "No recent changes in core directories")
-          echo "changed_files<<EOF" >> $GITHUB_OUTPUT
-          echo "$CHANGED_FILES" >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
+          {
+            echo "changed_files<<EOF"
+            echo "$CHANGED_FILES"
+            echo "EOF"
+          } >> $GITHUB_OUTPUT
 
       - name: Create or update status issue
         uses: actions/github-script@v7
@@ -43,25 +47,27 @@ jobs:
             const lastCommit = `${{ steps.summary.outputs.last_commit }}`;
             const changedFiles = `${{ steps.summary.outputs.changed_files }}`;
 
-            const body = `## Status Report — ${timestamp}
-
-**Chair cadence:** Every 12 hours
-
-### Latest Activity
-- **Most recent commit:** ${lastCommit}
-
-### Changes in Core Directories (last 12 hours)
-\`\`\`
-${changedFiles}
-\`\`\`
-
-### Action Items for Chair
-- [ ] Review changes above
-- [ ] Update consolidated status in \`compiled-answers.md\` or board notes if needed
-- [ ] Flag any blockers to relevant directors
-
----
-*This report is automatically generated. Manual status notes can be added as comments below.*`;
+            const body = [
+              `## Status Report — ${timestamp}`,
+              '',
+              '**Chair cadence:** Every 12 hours',
+              '',
+              '### Latest Activity',
+              `- **Most recent commit:** ${lastCommit}`,
+              '',
+              '### Changes in Core Directories (last 12 hours)',
+              '```',
+              changedFiles,
+              '```',
+              '',
+              '### Action Items for Chair',
+              '- [ ] Review changes above',
+              '- [ ] Update consolidated status in `compiled-answers.md` or board notes if needed',
+              '- [ ] Flag any blockers to relevant directors',
+              '',
+              '---',
+              '*This report is automatically generated. Manual status notes can be added as comments below.*'
+            ].join('\n');
 
             // Look for an existing open status report issue
             const issues = await github.rest.issues.listForRepo({
