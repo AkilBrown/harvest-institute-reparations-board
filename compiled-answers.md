@@ -22,12 +22,15 @@ Consolidated findings, conclusions, and operational materials from ongoing resea
 - Harvest Institute Freedmen Federation suits against the U.S. repeatedly dismissed (standing, statute of limitations, no money-mandating claim).
 - McGirt (2020) and follow-ons reaffirm that 1866 territorial provisions remain operative absent clear congressional abrogation.
 
-## 4. Genealogy Schema (Primary Source Layer)
+## 4. Genealogy Schema & Verification Workflow
 - Core records: Dawes Final Rolls + census/enrollment cards (NARA M1186).
 - Key fields: roll number, census card number, tribe, category (F/FM/FNB), parents, earlier-roll references.
 - Freedmen-specific: “Slave of,” “Father’s owner,” “Mother’s owner.”
-- Verification status advances only on primary-source citations chaining to 1866-eligible ancestors.
-- Schema supports pattern recognition (bottlenecks, tribal variance, owner density) and feeds only verified chains to other board roles.
+- Practical workflow: start with OHS/NARA index → pull census card → extract owner fields and family links → cross-reference Wallace/Kern-Clifton (Cherokee) and earlier rolls → build continuous primary-source chain.
+- Verification status advances only on documented primary sources chaining to 1866-eligible ancestors.
+- Schema and workflow support pattern recognition and feed only verified chains to other board roles.
+- Full schema: `/research/genealogy/schema-design.md`
+- Full workflow: `/research/genealogy/verification-workflow.md`
 
 ## 5. Board Structure & Path Forward
 - Nine specialized director roles with daily objectives and condensed answers.
@@ -40,7 +43,7 @@ Consolidated findings, conclusions, and operational materials from ongoing resea
 - See `/design/design-system.md`.
 
 ## 7. Current Status
-- Repo structure established and populated with treaty clauses, legal precedents, genealogy schema, board answers, design system, and skeletal framework.
-- Work continues with consistent updates to this compiled answers document and related files as new verified information is added.
+- Repo structure established and populated with treaty clauses, legal precedents, genealogy schema + verification workflow, board answers, design system, skeletal framework, and this compiled answers document.
+- Work continues with consistent updates as new verified information is added.
 
 *Last consolidated: December 29, 2026.*
