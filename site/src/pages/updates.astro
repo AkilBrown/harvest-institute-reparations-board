@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import SignupForm from "../components/SignupForm.astro";
+import { loadDevelopments } from "../lib/developments.mjs";
+
+const developments = loadDevelopments();
+---
+<Base
+  title="Email updates · Harvest Institute"
+  description="Join the Harvest Institute email list for updates and news on developments led by Black people, and how each one connects to the Institute's mission."
+  path="/updates"
+  image="/og-home.svg"
+>
+  <section class="hero">
+    <p class="kicker">Email updates</p>
+    <h1>News on developments led by Black people</h1>
+    <p>
+      The Harvest Institute list will send updates and news on new developments with Black people
+      at the helm, and how each one adds to the Institute’s mission of ownership, land, and
+      economic self-determination.
+    </p>
+    <p>
+      Each note will also say how the development could centralize toward the Institute’s goals:
+      verified lineage pilots, Treasurer capital pooling, Land Claims district renovation, or
+      Legislative asks.
+    </p>
+  </section>
+
+  <SignupForm id="signup" heading="Join the email list" />
+
+  <section class="panel">
+    <p class="kicker">What we will cover</p>
+    <h2>Latest developments</h2>
+    <ul class="next-list">
+      {developments.map((item) => (
+        <li>
+          <strong>{item.title}</strong>
+          <div>{item.date} · {item.location} · {item.category}</div>
+        </li>
+      ))}
+    </ul>
+    <p><a href="/developments">Read the full developments feed</a></p>
+  </section>
+</Base>

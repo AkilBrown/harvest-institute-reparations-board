@@ -2,6 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
   "installCommand": "cd site && npm install",
-  "buildCommand": "cd site && npm run build",
-  "outputDirectory": "site/dist"
+  "buildCommand": "cd site && npm run build"
 }

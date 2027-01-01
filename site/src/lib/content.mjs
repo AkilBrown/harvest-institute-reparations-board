@@ -3,7 +3,24 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-export const repoRoot = join(here, "..", "..", "..");
+
+function findRepoRoot(start) {
+  const starts = [start, process.cwd()];
+  for (const origin of starts) {
+    let dir = origin;
+    for (let i = 0; i < 8; i += 1) {
+      if (existsSync(join(dir, "frameworks", "economic", "southern-district-renovation.md"))) {
+        return dir;
+      }
+      const parent = dirname(dir);
+      if (parent === dir) break;
+      dir = parent;
+    }
+  }
+  throw new Error("Could not find the Harvest Institute repository root");
+}
+
+export const repoRoot = findRepoRoot(here);
 export const githubRepo = "https://github.com/AkilBrown/harvest-institute-reparations-board";
 
 function read(relPath) {

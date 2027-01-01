@@ -1,0 +1,23 @@
+---
+const { items = [], heading = "Latest developments" } = Astro.props;
+---
+<section class="panel">
+  <p class="kicker">What the email updates will feature</p>
+  <h2>{heading}</h2>
+  <p>
+    Real developments led by Black people, and how each one can plug into the Harvest Institute’s
+    work on ownership, land, and economic self-determination.
+  </p>
+  <div class="dev-strip">
+    {items.map((item) => (
+      <article class="card">
+        <p class="kicker">{item.category} · {item.date}</p>
+        <h3>{item.title}</h3>
+        <p>{item.location}</p>
+        <p>{item.who}</p>
+        <p><a href={`/developments#${item.slug}`}>Read the note</a></p>
+      </article>
+    ))}
+  </div>
+  <p><a href="/developments">See all developments</a></p>
+</section>

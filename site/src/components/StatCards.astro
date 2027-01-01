@@ -1,0 +1,28 @@
+---
+const { cards = [], sources = [], heading = "The numbers", kicker = "Sourced figures" } = Astro.props;
+---
+<section class="panel stats-panel">
+  <p class="kicker">{kicker}</p>
+  <h2>{heading}</h2>
+  <div class="stat-callouts">
+    {cards.map((card) => (
+      <article class={`stat-callout accent-${card.accent || "red"}`}>
+        <span class="label-bar">{card.label}</span>
+        <strong>{card.value}</strong>
+        <p>{card.detail}</p>
+      </article>
+    ))}
+  </div>
+  {sources.length ? (
+    <div class="sources-note">
+      <h3>Sources</h3>
+      <ul>
+        {sources.map((source) => (
+          <li>
+            <a href={source.href}>{source.text}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ) : null}
+</section>

@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import SignupForm from "../components/SignupForm.astro";
+import { loadDevelopments } from "../lib/developments.mjs";
+
+const developments = loadDevelopments();
+---
+<Base
+  title="Developments · Harvest Institute"
+  description="Developments led by Black people, how they add to the Harvest Institute mission, and how they could centralize toward the Institute's goals."
+  path="/developments"
+  image="/og-home.svg"
+>
+  <section class="hero">
+    <p class="kicker">Developments feed</p>
+    <h1>Black-led work, tied to the mission</h1>
+    <p>
+      These notes track real developments led by Black people. Each one covers what is happening,
+      how it adds to the Harvest Institute mission, and how it could plug into the Institute’s
+      structure.
+    </p>
+    <p>
+      Parallel strategy for Black Americans. The 1866 treaties are the hook. This is not Native
+      identification. Renovation, not gentrification.
+    </p>
+  </section>
+
+  {developments.map((item) => (
+    <article class="panel prose development" id={item.slug}>
+      <p class="kicker">{item.category} · {item.date}</p>
+      <h2>{item.title}</h2>
+      <p><strong>Where:</strong> {item.location}</p>
+      <p><strong>Who leads it:</strong> {item.who}</p>
+      <h3>What's happening</h3>
+      <div set:html={item.happeningHtml} />
+      <h3>How it adds to the Harvest Institute mission</h3>
+      <div set:html={item.missionHtml} />
+      <h3>How it could centralize toward the Institute's goals</h3>
+      <div set:html={item.centralizeHtml} />
+      <p><a href={item.sourceUrl}>Source</a></p>
+    </article>
+  ))}
+
+  <SignupForm id="signup" heading="Get these updates by email" compact={true} />
+</Base>
