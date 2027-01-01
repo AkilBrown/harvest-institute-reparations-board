@@ -10,7 +10,7 @@ source_url: https://www.narf.org/nill/bulletins/tribal/documents/2025/citizenshi
 
 ## What's happening
 
-On July 23, 2025, the Muscogee (Creek) Nation Supreme Court decided *Citizenship Board of the Muscogee (Creek) Nation v. Rhonda K. Grayson and Jeffrey D. Kennedy*, Case No. SC-2023-10. The court held that Article II of the Treaty of 1866 entitles Creek Freedmen and their descendants to the rights and privileges of native citizens, and that the Citizenship Board acted contrary to law when it denied the applicants. The opinion quotes Article II’s grant of “all the rights and privileges of native citizens, including an equal interest in the soil and national funds.” Later reporting documented rehearing fights and delayed implementation. The treaty holding itself is the development.
+On July 23, 2025, the Muscogee (Creek) Nation Supreme Court decided Citizenship Board of the Muscogee (Creek) Nation v. Rhonda K. Grayson and Jeffrey D. Kennedy, Case No. SC-2023-10. The court held that Article II of the Treaty of 1866 entitles Creek Freedmen and their descendants to the rights and privileges of native citizens, and that the Citizenship Board acted contrary to law when it denied the applicants. The opinion quotes Article II’s grant of “all the rights and privileges of native citizens, including an equal interest in the soil and national funds.” Later reporting documented rehearing fights and delayed implementation. The treaty holding itself is the development.
 
 ## How it adds to the Harvest Institute mission
 
