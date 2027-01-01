@@ -1,0 +1,14 @@
+{
+  "name": "harvest-institute-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prebuild": "node scripts/copy-media.mjs",
+    "dev": "node scripts/copy-media.mjs && astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.16.6"
+  }
+}

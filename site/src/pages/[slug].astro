@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro";
+import {
+  extractSection,
+  loadPublishedCities,
+  renderMarkdown,
+} from "../lib/content.mjs";
+
+export function getStaticPaths() {
+  return loadPublishedCities().map((city) => ({
+    params: { slug: city.slug },
+    props: { city },
+  }));
+}
+
+const { city } = Astro.props;
+const approach = extractSection(city.readme, "Renovation, not gentrification");
+const sources = extractSection(city.readme, "Sources");
+---
+<Base
+  title={`${city.district} · ${city.city}, ${city.stateAbbr}`}
+  description={`${city.history} Renovation cost ${city.costRangeLabel}.`}
+  path={`/${city.slug}`}
+  image="/og-city.svg"
+>
+  <section class="hero">
+    <p class="kicker">{city.city}, {city.stateAbbr}</p>
+    <h1>{city.district}</h1>
+    <p>{city.history}</p>
+    <p><a href={city.githubUrl}>Open the GitHub folder</a></p>
+  </section>
+
+  <section class="video-shell">
+    <video controls playsinline preload="metadata" poster="/atlanta-sweet-auburn-poster.jpg" src={city.videoSrc}>
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <section class="panel">
+    <h2>Key numbers</h2>
+    <div class="grid stat-grid">
+      <div class="stat"><span>Land area</span><strong>{city.landAreaLabel}</strong></div>
+      <div class="stat"><span>Population</span><strong>{city.population.toLocaleString("en-US")}</strong></div>
+      <div class="stat"><span>Black share</span><strong>{city.blackShare}</strong></div>
+      <div class="stat"><span>Housing units</span><strong>{city.housingUnits.toLocaleString("en-US")}</strong></div>
+      <div class="stat"><span>Vacant</span><strong>{city.vacantPct}</strong></div>
+      <div class="stat"><span>Avg. median home value</span><strong>{city.avgMedHomeValue}</strong></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Renovation cost range</h2>
+    <div class="cost-row">
+      <div><span>Low</span><strong>{city.costLow}</strong></div>
+      <div><span>Mid</span><strong>{city.costMid}</strong></div>
+      <div><span>High</span><strong>{city.costHigh}</strong></div>
+    </div>
+    <p>Figures match the Southern District Renovation Plan. The infrastructure line is a planning allowance, not a municipal CIP bid.</p>
+  </section>
+
+  <section class="panel prose">
+    <h2>History</h2>
+    <p>{city.history}</p>
+    {city.censusTracts?.length ? (
+      <p>2020 Census tracts used for this core: {city.censusTracts.join(", ")}.</p>
+    ) : null}
+  </section>
+
+  <section class="panel prose">
+    <h2>Anti-displacement approach</h2>
+    <div set:html={renderMarkdown(approach)} />
+  </section>
+
+  <section class="panel prose">
+    <h2>Director notes</h2>
+    <div set:html={renderMarkdown(city.directors)} />
+  </section>
+
+  <section class="panel prose">
+    <h2>Sources</h2>
+    <div set:html={renderMarkdown(sources)} />
+  </section>
+</Base>

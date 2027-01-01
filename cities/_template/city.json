@@ -1,0 +1,32 @@
+{
+  "slug": "replace-with-city-slug",
+  "status": "draft",
+  "state": "state-folder-name",
+  "stateName": "State Name",
+  "stateAbbr": "ST",
+  "city": "City",
+  "district": "District or whole-city name from the renovation framework",
+  "kind": "large-city-district",
+  "frameworkRow": 0,
+  "landAreaAcres": null,
+  "landAreaSqMi": null,
+  "landAreaLabel": "",
+  "population": null,
+  "blackShare": "",
+  "housingUnits": null,
+  "vacantPct": "",
+  "avgMedHomeValue": "",
+  "ownerOccPct": "",
+  "costLow": "",
+  "costMid": "",
+  "costHigh": "",
+  "costRangeLabel": "",
+  "history": "",
+  "censusTracts": [],
+  "video": "video/city.mp4",
+  "videoFallback": false,
+  "githubPath": "cities/state-folder-name/replace-with-city-slug",
+  "sources": [
+    "frameworks/economic/southern-district-renovation.md"
+  ]
+}

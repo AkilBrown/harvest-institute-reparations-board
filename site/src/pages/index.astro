@@ -1,0 +1,111 @@
+---
+import Base from "../layouts/Base.astro";
+import {
+  loadComingNext,
+  loadDashboardMeta,
+  loadDirectorFiles,
+  loadDirectorStatus,
+  loadPublishedCities,
+} from "../lib/content.mjs";
+
+const cities = loadPublishedCities();
+const comingNext = loadComingNext(cities);
+const directors = loadDirectorStatus();
+const directorFiles = loadDirectorFiles();
+const dashboard = loadDashboardMeta();
+---
+<Base
+  title="Harvest Institute Reparations Enactment Council"
+  description="Resident-owned renovation of historically Black Southern districts. Parallel strategy for Black Americans, with the 1866 treaties as the hook."
+  path="/"
+  image="/og-home.svg"
+>
+  <section class="hero">
+    <p class="kicker">Southern district renovation</p>
+    <h1>Renovation, not gentrification</h1>
+    <p>
+      This is a parallel strategy for Black Americans — generational descendants of U.S. slavery —
+      using treaty, lineage, and economic mechanisms, with the 1866 treaties as the hook.
+      It is not Native identification. Current residents stay and own.
+    </p>
+    <p>
+      The first published locale is Atlanta’s Sweet Auburn / Old Fourth Ward (Core).
+      The remaining locales stay on the framework table until each city folder is added.
+    </p>
+    <p><a href="/pilot">Watch the four-city pilot film</a></p>
+  </section>
+
+  <section class="panel">
+    <p class="kicker">Published locales</p>
+    <h2>City pages</h2>
+    <div class="grid city-grid">
+      {cities.map((city) => (
+        <article class="card">
+          <h3>{city.district}</h3>
+          <p>{city.city}, {city.stateAbbr}</p>
+          <p>{city.landAreaLabel} · {city.blackShare} Black</p>
+          <p>{city.costRangeLabel}</p>
+          <p><a href={`/${city.slug}`}>Open city page</a></p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="panel">
+    <p class="kicker">Framework table</p>
+    <h2>Coming next</h2>
+    <p>These locales are in the renovation plan and do not yet have a city folder.</p>
+    <ul class="next-list">
+      {comingNext.map((locale) => (
+        <li>
+          <strong>{locale.district}</strong>
+          <div>{locale.cityState} · {locale.landArea} · {locale.blackShare} Black · {locale.costRange}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="panel">
+    <p class="kicker">Chair living dashboard</p>
+    <h2>Director status</h2>
+    <p>Last updated: {dashboard.updated}. <a href={dashboard.githubUrl}>Open the dashboard file</a>.</p>
+    <div class="status-cards">
+      {directors.map((row) => (
+        <article class="card">
+          <h3>{row.director}</h3>
+          <p><strong>Status:</strong> {row.status}</p>
+          <p><strong>Key deliverable:</strong> {row.deliverable}</p>
+          <p><strong>Next action:</strong> {row.nextAction}</p>
+        </article>
+      ))}
+    </div>
+    <div class="status-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Director</th>
+            <th>Status</th>
+            <th>Key deliverable</th>
+            <th>Next action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {directors.map((row) => (
+            <tr>
+              <td>{row.director}</td>
+              <td>{row.status}</td>
+              <td>{row.deliverable}</td>
+              <td>{row.nextAction}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <h3>Director files</h3>
+    <ul>
+      {directorFiles.map((file) => (
+        <li><a href={file.githubUrl}>{file.title}</a></li>
+      ))}
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#E3C39A"/>
+  <rect width="1200" height="18" fill="#C8102E"/>
+  <rect y="18" width="1200" height="18" fill="#000000"/>
+  <rect y="36" width="1200" height="18" fill="#006B3F"/>
+  <text x="80" y="220" fill="#5A2E1E" font-family="Georgia, serif" font-size="64">Harvest Institute</text>
+  <text x="80" y="300" fill="#8C4A2F" font-family="Georgia, serif" font-size="40">Reparations Enactment Council</text>
+  <text x="80" y="400" fill="#000000" font-family="Arial, sans-serif" font-size="32">Renovation, not gentrification.</text>
+  <text x="80" y="450" fill="#000000" font-family="Arial, sans-serif" font-size="32">Current residents stay and own.</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#E3C39A"/>
+  <rect width="1200" height="18" fill="#C8102E"/>
+  <rect y="18" width="1200" height="18" fill="#000000"/>
+  <rect y="36" width="1200" height="18" fill="#006B3F"/>
+  <text x="80" y="230" fill="#5A2E1E" font-family="Georgia, serif" font-size="56">Four-city pilot film</text>
+  <text x="80" y="320" fill="#000000" font-family="Arial, sans-serif" font-size="32">Sweet Auburn · West Jackson · West End · Selma</text>
+</svg>

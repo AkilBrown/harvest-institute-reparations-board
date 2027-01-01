@@ -1,0 +1,60 @@
+---
+import "../styles/global.css";
+
+const {
+  title,
+  description,
+  path = "/",
+  image = "/og-home.svg",
+} = Astro.props;
+
+const site = Astro.site ?? new URL("http://localhost:4321");
+const canonical = new URL(path, site).href;
+const imageUrl = new URL(image, site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:site_name" content="Harvest Institute Reparations Enactment Council" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+  </head>
+  <body>
+    <div class="flag-bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <strong>Harvest Institute</strong>
+        <span>Reparations Enactment Council</span>
+      </a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/atlanta-sweet-auburn">Sweet Auburn</a>
+        <a href="/pilot">Pilot film</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>Parallel strategy for Black Americans. Treaty, lineage, and economic mechanisms. Renovation, not gentrification: current residents stay and own.</p>
+      <p>
+        <a href="https://github.com/AkilBrown/harvest-institute-reparations-board">GitHub repository</a>
+      </p>
+    </footer>
+  </body>
+</html>
