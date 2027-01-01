@@ -33,6 +33,11 @@ This board and its documentation aim to research, litigate, lobby, and operation
   - [`design/brand-and-palette.md`](design/brand-and-palette.md) — Palette values, contrast notes, logo and collateral guidance
   - [`design/infographic-angles.md`](design/infographic-angles.md) — Treaty-language notes framed for campaigns, images and infographics
 - [`/systems/`](systems/skeletal-framework.md) — Skeletal framework for role-based pattern recognition, information location, and continuous self-improvement
+- [`/cities/`](cities/README.md) — One folder per renovation locale
+  - [`cities/georgia/atlanta-sweet-auburn/`](cities/georgia/atlanta-sweet-auburn/) — Atlanta, GA, Sweet Auburn / Old Fourth Ward (Core)
+  - [`cities/_template/`](cities/_template/) — Copy this folder to add the next city
+- [`/pilot/`](pilot/README.md) — Four-city pilot video (Sweet Auburn, West Jackson, West End, Selma)
+- [`/site/`](site/README.md) — Static website, one page per published city, built for Vercel
 - [`compiled-answers.md`](compiled-answers.md) — Consolidated findings, clauses, precedents, genealogy and board path
 
 ## Board of Directors (9 roles)
@@ -79,6 +84,26 @@ Broad claims without documented lineage lack standing and weaken the model.
 - Oklahoma State University Library, Tribal Treaties Database (Kappler, *Indian Affairs: Laws and Treaties*, Vol. 2): [treaties.okstate.edu](https://treaties.okstate.edu/)
 - U.S. GAO, *Tribal Programs: Information on Freedmen Descendants of the Five Tribes*, GAO-26-107118 (2025): [report](https://files.gao.gov/reports/GAO-26-107118/index.html)
 - National Archives, Dawes Records of the Five Civilized Tribes: [archives.gov](https://www.archives.gov/research/native-americans/dawes)
+
+---
+## Website (Vercel)
+
+The public site is one Vercel project with a page per published city. It is not a set of separate city sites.
+
+Vercel’s GitHub integration rebuilds the site on every push to `main`. No cron job is required. The existing 12-hour status-report workflow stays as it is.
+
+If the repo is not already linked, the owner connects it once:
+
+1. Open [Vercel](https://vercel.com) → **Add New** → **Project** → **Import** `AkilBrown/harvest-institute-reparations-board`.
+2. Use these project settings:
+   - **Framework Preset:** Astro
+   - **Root Directory:** `.` (repository root)
+   - **Build Command:** `cd site && npm run build`
+   - **Output Directory:** `site/dist`
+   - **Install Command:** `cd site && npm install`
+3. Deploy. After that, every push to `main` rebuilds `/`, `/atlanta-sweet-auburn`, and `/pilot` from the repo files.
+
+`vercel.json` at the repository root sets the same build command and output directory, so a root import works even if the dashboard fields are left close to the defaults. If Root Directory is set to `site` instead, use Install `npm install`, Build `npm run build`, and Output `dist`.
 
 ---
 *Built from analysis of Dr. Claud Anderson’s public remarks, 1866 treaty texts, court precedents, and Harvest Institute Freedmen Federation efforts.*

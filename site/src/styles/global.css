@@ -1,0 +1,287 @@
+:root {
+  --cocoa: #e3c39a;
+  --cocoa-deep: #d9b48f;
+  --copper: #b87333;
+  --copper-deep: #8c4a2f;
+  --copper-dark: #5a2e1e;
+  --black: #000000;
+  --red: #c8102e;
+  --green: #006b3f;
+  --ink: #000000;
+  --shadow: 0 10px 30px rgba(90, 46, 30, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--cocoa);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--copper-dark);
+  font-weight: 650;
+}
+
+a:hover {
+  color: var(--copper-deep);
+}
+
+.flag-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  height: 6px;
+}
+
+.flag-bar span:nth-child(1) { background: var(--red); }
+.flag-bar span:nth-child(2) { background: var(--black); }
+.flag-bar span:nth-child(3) { background: var(--green); }
+
+.site-header,
+.site-footer,
+main {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.site-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 0 10px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--copper-dark);
+}
+
+.brand strong {
+  font-size: 1.45rem;
+  letter-spacing: 0.01em;
+}
+
+.brand span {
+  color: var(--copper-deep);
+  font-size: 0.95rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+nav a {
+  text-decoration: none;
+  background: var(--copper-dark);
+  color: var(--cocoa);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+}
+
+.hero,
+.panel,
+.card,
+.stat,
+.status-table,
+.video-shell {
+  background: var(--cocoa-deep);
+  border: 1px solid var(--copper);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.hero,
+.panel {
+  padding: 22px;
+  margin: 18px 0;
+}
+
+.hero h1,
+.panel h1,
+.panel h2,
+.card h2,
+.card h3 {
+  color: var(--copper-dark);
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+.kicker {
+  display: inline-block;
+  margin: 0 0 10px;
+  color: var(--copper-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.city-grid,
+.stat-grid,
+.next-grid {
+  grid-template-columns: 1fr;
+}
+
+.card,
+.stat {
+  padding: 18px;
+}
+
+.card p,
+.stat span {
+  margin: 0;
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.35rem;
+  color: var(--copper-dark);
+}
+
+.cost-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.cost-row div {
+  background: var(--cocoa);
+  border-radius: 12px;
+  padding: 12px;
+  border: 1px solid var(--copper);
+}
+
+.cost-row span {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.cost-row strong {
+  display: block;
+  font-size: 1.35rem;
+  color: var(--copper-dark);
+}
+
+.video-shell {
+  padding: 12px;
+  margin: 18px 0;
+}
+
+video {
+  display: block;
+  width: min(100%, 420px);
+  margin: 0 auto;
+  background: var(--copper-dark);
+  border-radius: 14px;
+}
+
+.status-cards {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.status-table {
+  display: none;
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--copper);
+  vertical-align: top;
+}
+
+th {
+  color: var(--cocoa);
+  background: var(--copper-dark);
+}
+
+.next-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.next-list li {
+  background: var(--cocoa);
+  border: 1px solid var(--copper);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.site-footer {
+  margin: 36px auto 28px;
+  padding: 18px;
+  background: var(--copper-dark);
+  color: var(--cocoa);
+  border-radius: 18px;
+}
+
+.site-footer a {
+  color: var(--cocoa);
+}
+
+.prose h2,
+.prose h3 {
+  color: var(--copper-dark);
+}
+
+.prose p,
+.prose li {
+  max-width: 70ch;
+}
+
+@media (min-width: 760px) {
+  .site-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: end;
+  }
+
+  .city-grid,
+  .stat-grid,
+  .cost-row,
+  .next-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .status-cards {
+    display: none;
+  }
+
+  .status-table {
+    display: block;
+  }
+}

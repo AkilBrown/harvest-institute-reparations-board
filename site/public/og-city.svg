@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#E3C39A"/>
+  <rect width="1200" height="18" fill="#C8102E"/>
+  <rect y="18" width="1200" height="18" fill="#000000"/>
+  <rect y="36" width="1200" height="18" fill="#006B3F"/>
+  <text x="80" y="230" fill="#5A2E1E" font-family="Georgia, serif" font-size="56">Sweet Auburn / Old Fourth Ward</text>
+  <text x="80" y="310" fill="#8C4A2F" font-family="Georgia, serif" font-size="40">Atlanta, GA</text>
+  <text x="80" y="410" fill="#000000" font-family="Arial, sans-serif" font-size="32">481 ac · 57.0% Black · $131M / $267M / $480M</text>
+</svg>
