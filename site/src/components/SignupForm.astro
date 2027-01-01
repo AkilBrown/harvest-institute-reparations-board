@@ -1,0 +1,85 @@
+---
+const {
+  id = "signup",
+  heading = "Join the email list",
+  compact = false,
+} = Astro.props;
+---
+<section class={`signup-block${compact ? " compact" : ""}`} id={id}>
+  <p class="kicker">Primary call to action</p>
+  <h2>{heading}</h2>
+  <p>
+    Get updates and news on new developments led by Black people, and how each one
+    connects to the Harvest Institute’s mission and goals.
+  </p>
+  <p>
+    This is a parallel strategy for Black Americans — generational descendants of U.S. slavery —
+    with the 1866 treaties as the hook. The work is renovation, not gentrification.
+  </p>
+  <form class="signup-form" method="post" action="/api/subscribe" data-signup-form>
+    <label>
+      Email
+      <input type="email" name="email" autocomplete="email" required maxlength="254" />
+    </label>
+    <label>
+      First name <span>(optional)</span>
+      <input type="text" name="firstName" autocomplete="given-name" maxlength="80" />
+    </label>
+    <label>
+      State <span>(optional)</span>
+      <select name="state">
+        <option value="">Select a state</option>
+        <option value="MS">Mississippi</option>
+        <option value="AL">Alabama</option>
+        <option value="GA">Georgia</option>
+        <option value="FL">Florida</option>
+        <option value="NC">North Carolina</option>
+        <option value="SC">South Carolina</option>
+        <option value="Other">Other</option>
+      </select>
+    </label>
+    <label class="hp" aria-hidden="true">
+      Website
+      <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </label>
+    <p class="consent">We’ll email you updates from the Harvest Institute. Unsubscribe anytime.</p>
+    <button type="submit">Join the list</button>
+    <p class="form-status" data-signup-status role="status" aria-live="polite"></p>
+  </form>
+</section>
+<script>
+  const forms = document.querySelectorAll("[data-signup-form]");
+  for (const form of forms) {
+    if (form.dataset.bound === "true") continue;
+    form.dataset.bound = "true";
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = form.querySelector("[data-signup-status]");
+      const button = form.querySelector("button[type='submit']");
+      const data = Object.fromEntries(new FormData(form).entries());
+      status.textContent = "Sending…";
+      status.className = "form-status";
+      button.disabled = true;
+      try {
+        const response = await fetch("/api/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(data),
+        });
+        const payload = await response.json().catch(() => ({}));
+        status.textContent =
+          payload.message ||
+          (response.ok
+            ? "You are on the list."
+            : "Sign-ups open soon. The Harvest Institute list is not connected yet.");
+        status.classList.add(response.ok ? "ok" : "err");
+        if (response.ok && payload.code !== "already_subscribed") form.reset();
+      } catch {
+        status.textContent = "Sign-ups open soon. Please try again later.";
+        status.classList.add("err");
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

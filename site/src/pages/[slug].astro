@@ -1,5 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
+import SignupForm from "../components/SignupForm.astro";
+import StatCards from "../components/StatCards.astro";
+import { loadCityStats } from "../lib/stats.mjs";
 import {
   extractSection,
   loadPublishedCities,
@@ -16,6 +19,7 @@ export function getStaticPaths() {
 const { city } = Astro.props;
 const approach = extractSection(city.readme, "Renovation, not gentrification");
 const sources = extractSection(city.readme, "Sources");
+const stats = loadCityStats(city);
 ---
 <Base
   title={`${city.district} · ${city.city}, ${city.stateAbbr}`}
@@ -29,6 +33,15 @@ const sources = extractSection(city.readme, "Sources");
     <p>{city.history}</p>
     <p><a href={city.githubUrl}>Open the GitHub folder</a></p>
   </section>
+
+  <StatCards
+    cards={stats.cards}
+    sources={stats.sources}
+    heading="Locale and portfolio numbers"
+    kicker="Sourced figures"
+  />
+
+  <SignupForm id="signup" heading="Join the email list" compact={true} />
 
   <section class="video-shell">
     <video controls playsinline preload="metadata" poster="/atlanta-sweet-auburn-poster.jpg" src={city.videoSrc}>

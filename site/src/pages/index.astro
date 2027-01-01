@@ -1,5 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
+import DevelopmentsStrip from "../components/DevelopmentsStrip.astro";
+import SignupForm from "../components/SignupForm.astro";
+import StatCards from "../components/StatCards.astro";
+import { loadDevelopments } from "../lib/developments.mjs";
+import { loadHomeStats } from "../lib/stats.mjs";
 import {
   loadComingNext,
   loadDashboardMeta,
@@ -8,6 +13,8 @@ import {
   loadPublishedCities,
 } from "../lib/content.mjs";
 
+const stats = loadHomeStats();
+const developments = loadDevelopments();
 const cities = loadPublishedCities();
 const comingNext = loadComingNext(cities);
 const directors = loadDirectorStatus();
@@ -16,24 +23,35 @@ const dashboard = loadDashboardMeta();
 ---
 <Base
   title="Harvest Institute Reparations Enactment Council"
-  description="Resident-owned renovation of historically Black Southern districts. Parallel strategy for Black Americans, with the 1866 treaties as the hook."
+  description="Sourced numbers on Freedmen descendants, Southern district renovation, and verified lineage. Join the email list for updates on developments led by Black people."
   path="/"
   image="/og-home.svg"
 >
   <section class="hero">
     <p class="kicker">Southern district renovation</p>
-    <h1>Renovation, not gentrification</h1>
+    <h1>The numbers. Then the work.</h1>
     <p>
       This is a parallel strategy for Black Americans — generational descendants of U.S. slavery —
       using treaty, lineage, and economic mechanisms, with the 1866 treaties as the hook.
       It is not Native identification. Current residents stay and own.
     </p>
     <p>
-      The first published locale is Atlanta’s Sweet Auburn / Old Fourth Ward (Core).
-      The remaining locales stay on the framework table until each city folder is added.
+      Renovation, not gentrification. Join the email list for updates and news on new developments
+      led by Black people, and how each one connects to the Harvest Institute’s mission.
     </p>
-    <p><a href="/pilot">Watch the four-city pilot film</a></p>
+    <p><a class="hero-cta" href="#signup">Join the email list</a></p>
   </section>
+
+  <StatCards
+    cards={stats.cards}
+    sources={stats.sources}
+    heading="Where the work stands"
+    kicker="Sourced figures"
+  />
+
+  <SignupForm id="signup" heading="Join the email list" />
+
+  <DevelopmentsStrip items={developments.slice(0, 3)} />
 
   <section class="panel">
     <p class="kicker">Published locales</p>

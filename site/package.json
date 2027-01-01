@@ -5,10 +5,12 @@
   "scripts": {
     "prebuild": "node scripts/copy-media.mjs",
     "dev": "node scripts/copy-media.mjs && astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/copy-vercel-output.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/vercel": "^9.0.5",
+    "@vercel/blob": "^3.0.1",
     "astro": "^5.16.6"
   }
 }

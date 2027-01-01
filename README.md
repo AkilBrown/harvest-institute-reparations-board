@@ -37,7 +37,8 @@ This board and its documentation aim to research, litigate, lobby, and operation
   - [`cities/georgia/atlanta-sweet-auburn/`](cities/georgia/atlanta-sweet-auburn/) — Atlanta, GA, Sweet Auburn / Old Fourth Ward (Core)
   - [`cities/_template/`](cities/_template/) — Copy this folder to add the next city
 - [`/pilot/`](pilot/README.md) — Four-city pilot video (Sweet Auburn, West Jackson, West End, Selma)
-- [`/site/`](site/README.md) — Static website, one page per published city, built for Vercel
+- [`/site/`](site/README.md) — Website, one page per published city, built for Vercel
+- [`/developments/`](developments/README.md) — Black-led developments featured on the site and in future email updates
 - [`compiled-answers.md`](compiled-answers.md) — Consolidated findings, clauses, precedents, genealogy and board path
 
 ## Board of Directors (9 roles)
@@ -99,11 +100,13 @@ If the repo is not already linked, the owner connects it once:
    - **Framework Preset:** Astro
    - **Root Directory:** `.` (repository root)
    - **Build Command:** `cd site && npm run build`
-   - **Output Directory:** `site/dist`
+   - **Output Directory:** leave unset, or `site/dist` if the dashboard still asks; the Vercel adapter writes the deploy output
    - **Install Command:** `cd site && npm install`
-3. Deploy. After that, every push to `main` rebuilds `/`, `/atlanta-sweet-auburn`, and `/pilot` from the repo files.
+3. Deploy. After that, every push to `main` rebuilds `/`, `/updates`, `/developments`, `/atlanta-sweet-auburn`, and `/pilot` from the repo files.
 
-`vercel.json` at the repository root sets the same build command and output directory, so a root import works even if the dashboard fields are left close to the defaults. If Root Directory is set to `site` instead, use Install `npm install`, Build `npm run build`, and Output `dist`.
+Email-list storage is a private Vercel Blob store named `harvest-institute-signups`. Until `BLOB_READ_WRITE_TOKEN` is set on the project, the form shows “Sign-ups open soon.” See [`site/README.md`](site/README.md).
+
+`vercel.json` at the repository root sets the same install and build commands, so a root import works even if the dashboard fields are left close to the defaults. If Root Directory is set to `site` instead, use Install `npm install` and Build `npm run build`.
 
 ---
 *Built from analysis of Dr. Claud Anderson’s public remarks, 1866 treaty texts, court precedents, and Harvest Institute Freedmen Federation efforts.*

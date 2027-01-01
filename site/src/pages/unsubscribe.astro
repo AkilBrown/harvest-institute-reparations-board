@@ -1,0 +1,27 @@
+---
+export const prerender = false;
+
+import Base from "../layouts/Base.astro";
+import { unsubscribeByToken } from "../lib/signups.mjs";
+
+const token = Astro.url.searchParams.get("token") || "";
+const result = token
+  ? await unsubscribeByToken(token)
+  : {
+      ok: false,
+      message: "Use the unsubscribe link from a Harvest Institute email.",
+    };
+---
+<Base
+  title="Unsubscribe · Harvest Institute"
+  description="Unsubscribe from Harvest Institute email updates."
+  path="/unsubscribe"
+  image="/og-home.svg"
+>
+  <section class="hero">
+    <p class="kicker">Email updates</p>
+    <h1>Unsubscribe</h1>
+    <p>{result.message}</p>
+    <p><a href="/updates">Back to the email list page</a></p>
+  </section>
+</Base>
